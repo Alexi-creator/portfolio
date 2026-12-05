@@ -94,9 +94,8 @@ export const PROJECTS: Project[] = [
       type: "Platform · Full-Stack & AI",
     },
     live: [
+      { label: "Landing", href: "https://limebalance.com/" },
       { label: "Dashboard", href: "https://app.limebalance.com/" },
-      { label: "GitHub - backend", href: "https://github.com/Alexi-creator/limebalance" },
-      { label: "GitHub - frontend", href: "https://github.com/Alexi-creator/limebalance-cab" },
     ],
     description:
       "A production personal-finance and trading-journal platform — API, Telegram bot, web cabinet, admin panel and mobile app — that I designed, built and operate end to end, alongside a unified account platform, admin panel and shared core. One NestJS + Fastify API on Bun with PostgreSQL / Prisma serves all five apps; a RAG assistant with agentic tool calling (Claude API, self-hosted bge-m3 embeddings, pgvector) answers questions about users' finances in plain language, with eval suites as release gates, per-plan quotas and per-question cost tracking.",
