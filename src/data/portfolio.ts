@@ -65,21 +65,21 @@ export const PROFILE: Profile = {
   subrole: "Node.js / NestJS / React / Next.js / TypeScript / PostgreSQL / LLM & RAG",
   location: "Full-stack & applied AI — NestJS · Postgres · React · LLM / RAG",
   email: "pavlov.il.creator@gmail.com",
-  linkedin: "linkedin.com/in/illpavlov",
-  linkedinUrl: "https://linkedin.com/in/illpavlov",
+  linkedin: "linkedin.com/in/elijah-ai",
+  linkedinUrl: "https://linkedin.com/in/elijah-ai",
   telegram: "@ilya_pavlov90",
   telegramUrl: "https://t.me/ilya_pavlov90",
   resume: "/Elijah_Pavlov_Resume.pdf",
   summary:
-    "Full-stack engineer with 7+ years of commercial experience across React/Next.js and Node.js, now focused on backend systems and applied AI. At LimeBalance, I design API contracts and NestJS services alongside frontend architecture work, and designed, built and operate a production personal-finance platform: a NestJS + PostgreSQL API, a RAG assistant with tool calling (Claude API, pgvector, self-hosted embeddings), Redis caching, OCR receipt scanning and full observability. Measure-first: model and retrieval choices are backed by eval suites and benchmarks, not intuition.",
+    "Full-stack engineer with 7+ years of commercial experience across React/Next.js and Node.js/NestJS, now focused on backend systems and applied AI. At LimeBalance I design, build and operate a production personal finance and trading journal platform: web dashboard, admin panel, Expo mobile app, Next.js landing page and Telegram bot, all served by one NestJS + PostgreSQL API. AI features in production: a RAG assistant with agentic tool calling and receipt scanning with Claude vision. Measure-first: model and retrieval choices are backed by benchmarks and eval suites, not intuition.",
 }
 
 // Headline metrics pulled from real impact at LimeBalance
 export const STATS: Stat[] = [
   { value: "7+", unit: "yrs", label: "shipping full-stack in production" },
-  { value: "70", unit: "evals", label: "retrieval & answer cases gating AI releases" },
-  { value: "75", unit: "%", label: "E2E test coverage, up from 15%" },
-  { value: "−40", unit: "%", label: "initial bundle via Module Federation" },
+  { value: "97", unit: "evals", label: "retrieval & answer cases gating AI releases" },
+  { value: "1.5k", unit: "+", label: "automated tests, unit & Playwright E2E" },
+  { value: "0.2", unit: "s", label: "page switches, down from 2.4 s" },
 ]
 
 export const PROJECTS: Project[] = [
@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
     id: "limebalance",
     name: "LimeBalance",
     tagline:
-      "Personal-finance & trading-journal platform with a RAG assistant — plus a unified account, admin panel and shared core",
+      "Personal-finance & trading-journal platform with a RAG assistant, paid subscriptions and five apps on one API",
     meta: {
       role: "Full-Stack Engineer",
       year: "2022 — Present",
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
       { label: "Dashboard", href: "https://app.limebalance.com/" },
     ],
     description:
-      "A production personal-finance and trading-journal platform — API, Telegram bot, web cabinet, admin panel and mobile app — that I designed, built and operate end to end, alongside a unified account platform, admin panel and shared core. One NestJS + Fastify API on Bun with PostgreSQL / Prisma serves all five apps; a RAG assistant with agentic tool calling (Claude API, self-hosted bge-m3 embeddings, pgvector) answers questions about users' finances in plain language, with eval suites as release gates, per-plan quotas and per-question cost tracking.",
+      "A production personal-finance and trading-journal platform — web dashboard, admin panel, Android app, landing page and Telegram bot — that I designed, built and operate end to end. One NestJS + Fastify API on Bun with PostgreSQL / Prisma serves all five apps; a RAG assistant with agentic tool calling (Claude API, self-hosted bge-m3 embeddings, pgvector) answers questions about users' finances in plain language, with eval suites as release gates, per-plan quotas and per-question cost tracking. Traders get Bybit sync, strategies with rule checks, R-multiples, drawdown analytics and FIFO profit on P2P orders; everyone gets multi-currency budgets, goals, debts, recurring payments and receipt scanning with Claude vision.",
     stack: [
       "Node.js",
       "Bun",
@@ -112,19 +112,22 @@ export const PROJECTS: Project[] = [
       "Claude API",
       "RAG",
       "bge-m3",
+      "Claude vision",
       "Tesseract OCR",
       "Zod",
       "OpenAPI",
       "JWT / OAuth",
       "React",
+      "Next.js",
       "React Native (Expo)",
       "TanStack Query",
       "Zustand",
       "Mantine",
       "i18next",
-      "Module Federation",
       "Docker",
+      "Ansible",
       "GitHub Actions",
+      "Cloudflare Pages",
       "Sentry",
       "Grafana / Loki",
       "Prometheus",
@@ -138,62 +141,98 @@ export const PROJECTS: Project[] = [
           "AI assistant on Claude API, bge-m3 & pgvector — 5 data tools reuse the app's own services, so answers always match the UI",
       },
       {
-        metric: "70 evals",
+        metric: "97 evals",
         label:
-          "37 retrieval (hit@k) + 33 answer cases act as release gates — prompt & model regressions caught before users",
+          "58 retrieval (hit@k) + 39 answer cases act as release gates — prompt & model regressions caught before users",
       },
       {
-        metric: "18 modules",
+        metric: "200+ endpoints",
         label:
-          "NestJS + Fastify API on Bun serving 5 apps — subscriptions, Bybit import, JWT / Google / Telegram login",
+          "23-module NestJS + Fastify API on Bun serving 5 apps — subscriptions, Bybit import, JWT / Google / Telegram login",
+      },
+      {
+        metric: "1,500+ tests",
+        label:
+          "1,349 unit + 171 Playwright E2E, with API mocks typed by the same contracts the backend serves",
+      },
+      {
+        metric: "2 payment rails",
+        label:
+          "Telegram Stars subscriptions & crypto through one settlement path — a CLI rebuilds lost payments from provider history",
+      },
+      {
+        metric: "11 roles",
+        label:
+          "the whole production server described in Ansible — plus staging, encrypted backups and a tested restore",
+      },
+      {
+        metric: "34 languages",
+        label: "across the web app, Android app and landing, from one typed language list",
       },
       {
         metric: "0 drift",
         label:
-          "every request & response defined once in shared Zod schemas — validation, OpenAPI docs and 3 clients",
+          "every request & response defined once in shared Zod schemas — validation, OpenAPI docs and 4 clients",
       },
       {
-        metric: "15 → 75%",
-        label: "E2E coverage with a Playwright test strategy — production bugs cut in half",
+        metric: "2.4 → 0.2 s",
+        label: "page switches in the web dashboard after preloading lazy routes",
       },
       {
-        metric: "−40%",
-        label: "initial bundle by moving auth into a Module Federation microfrontend",
+        metric: "−360 KB",
+        label: "off every page load by moving a spreadsheet parser into its own chunk",
       },
       {
-        metric: "4+ projects",
-        label: "adopted the shared platform core — new project setup 30% faster",
+        metric: "1 shared core",
+        label:
+          "client package behind the dashboard, admin panel and mobile app — analytics, periods, presets, charts, i18n",
       },
       {
-        metric: "−25%",
-        label: "deployment time via Docker pipelines & shared lint standards",
+        metric: "Full parity",
+        label:
+          "Expo / React Native app matches the web dashboard — receipt scanning, analytics, trading journal, AI assistant",
       },
     ],
     images: [
       {
         src: "/images/overview.webp",
         caption:
-          "Overview — balance, income, spend & savings at a glance, with a cash-flow chart and live goal progress",
+          "Overview — multi-currency balance, income, spend & difference at a glance, with a cash-flow chart and live goal progress",
+      },
+      {
+        src: "/images/assistant.webp",
+        caption:
+          "AI assistant — plain-language questions about your own finances, answered through tool calls to the app's services",
+      },
+      {
+        src: "/images/trade-journal.webp",
+        caption:
+          "Trade journal — PnL calendar with daily and weekly results, win rate and average R across imported trades",
+      },
+      {
+        src: "/images/trade-analytics.webp",
+        caption:
+          "Trade analytics — expectancy, profit factor, max drawdown, streaks and the equity curve",
+      },
+      {
+        src: "/images/strategies.webp",
+        caption:
+          "Strategies — each setup's results split by whether its entry rules were followed or broken",
+      },
+      {
+        src: "/images/analytics.webp",
+        caption:
+          "Analytics — income, expenses, saved and savings-rate KPIs with period-over-period trends and a category breakdown",
+      },
+      {
+        src: "/images/transactions.webp",
+        caption:
+          "Transactions — searchable, filterable ledger with saved presets, bulk actions and receipt scanning",
       },
       {
         src: "/images/categories.webp",
         caption:
           "Categories — every expense bucket ranked by spend, with transaction counts and all-time totals",
-      },
-      {
-        src: "/images/transactions.webp",
-        caption:
-          "Transactions — searchable, filterable ledger with inline edit, CSV export and fast pagination over thousands of rows",
-      },
-      {
-        src: "/images/analytics-1.webp",
-        caption:
-          "Analytics — income, expenses, saved and savings-rate KPIs with period-over-period trends and an income-vs-expenses chart",
-      },
-      {
-        src: "/images/analytics-2.webp",
-        caption:
-          "Analytics — spend broken down by category with a clear comparison of where spending changed vs. the previous period",
       },
       {
         src: "/images/goals.webp",
@@ -262,6 +301,7 @@ export const SKILLS: SkillGroup[] = [
       "JWT / OAuth",
       "Rate limiting",
       "Cron jobs",
+      "Payments & webhooks",
       "WebSocket",
       "GraphQL",
     ],
@@ -277,7 +317,7 @@ export const SKILLS: SkillGroup[] = [
       "Prompt design",
       "Eval suites (hit@k)",
       "LLM cost & token tracking",
-      "OCR (Tesseract)",
+      "Vision / OCR (Claude, Tesseract)",
     ],
   },
   {
@@ -288,9 +328,12 @@ export const SKILLS: SkillGroup[] = [
     group: "Infrastructure & Observability",
     items: [
       "Docker",
+      "Ansible",
       "GitHub Actions",
       "GitLab CI",
       "Linux VPS",
+      "Nginx",
+      "Cloudflare",
       "GHCR",
       "Sentry",
       "Grafana",
